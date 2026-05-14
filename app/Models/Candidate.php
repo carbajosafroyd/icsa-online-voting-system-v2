@@ -24,6 +24,10 @@ class Candidate extends Model
         'votes_count',
     ];
 
+    protected $appends = [
+        'photo_url',
+    ];
+
     protected $casts = [
         'votes_count' => 'integer',
     ];

@@ -229,10 +229,10 @@ class VotingController extends Controller
                     'email' => $candidate->user->email,
                     'position' => $candidate->position->name,
                     'position_id' => $candidate->position_id,
-                    'party' => $candidate->party_affiliation,
+                    'party' => $candidate->partylist,
                     'platform' => $candidate->platform,
-                    'image' => $candidate->photo ? '/storage/candidates/' . $candidate->photo : null,
-                    'course' => $candidate->program . ' ' . $candidate->year . $candidate->section,
+                    'image' => $candidate->photo ? asset('storage/candidates/' . $candidate->photo) : null,
+                    'course' => $candidate->course . ' ' . $candidate->year_level . $candidate->section,
                     'quote' => $candidate->quote,
                 ];
             });

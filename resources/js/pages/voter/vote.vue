@@ -175,6 +175,21 @@ function getCandidatePhoto(photo: string | null) {
     if (!photo) {
         return 'https://ui-avatars.com/api/?name=Candidate&background=random';
     }
+
+    // Support either a full stored path (e.g. candidates/pfp1.jpg)
+    // or just a filename (e.g. pfp1.jpg).
+    if (photo.startsWith('http://') || photo.startsWith('https://')) {
+        return photo;
+    }
+
+    if (photo.startsWith('/storage/')) {
+        return photo;
+    }
+
+    if (photo.includes('/')) {
+        return `/storage/${photo}`;
+    }
+
     return `/storage/candidates/${photo}`;
 }
 
@@ -447,7 +462,7 @@ function getSelectedCandidates(positionId: number) {
                                         <td class="py-3 px-4">
                                             <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-gray-200 dark:border-muted flex-shrink-0">
                                                 <img 
-                                                    :src="getCandidatePhoto(candidate.photo)" 
+                                                    :src="candidate.photo_url" 
                                                     :alt="candidate.user.name"
                                                     class="w-full h-full object-cover"
                                                 />
@@ -530,7 +545,7 @@ function getSelectedCandidates(positionId: number) {
                                     <!-- Photo -->
                                     <div class="w-16 h-16 rounded-full overflow-hidden border-3 border-purple-200 dark:border-primary/30 flex-shrink-0">
                                         <img 
-                                            :src="getCandidatePhoto(candidate.photo)" 
+                                            :src="candidate.photo_url" 
                                             :alt="candidate.user.name"
                                             class="w-full h-full object-cover"
                                         />
@@ -616,7 +631,7 @@ function getSelectedCandidates(positionId: number) {
                                     class="flex items-center gap-3 p-2 bg-gray-50 dark:bg-muted/50 rounded"
                                 >
                                     <img 
-                                        :src="getCandidatePhoto(candidate.photo)" 
+                                        :src="candidate.photo_url" 
                                         :alt="candidate.user.name"
                                         class="w-10 h-10 rounded-full object-cover"
                                     />
@@ -702,7 +717,7 @@ function getSelectedCandidates(positionId: number) {
                     <!-- Photo and Basic Info -->
                     <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
                         <img 
-                            :src="getCandidatePhoto(selectedCandidate.photo)" 
+                            :src="selectedCandidate.photo_url" 
                             :alt="selectedCandidate.user.name"
                             class="w-32 h-32 rounded-full object-cover border-4 border-purple-100 dark:border-primary/20"
                         />

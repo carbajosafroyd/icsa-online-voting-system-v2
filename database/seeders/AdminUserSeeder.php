@@ -2,36 +2,20 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\User;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Create admin user
+        // Use a realistic email for the institution
         User::create([
-            'name' => 'Admin User',
-            'email' => 'admin@icsa.com',
+            'name' => 'ICSA System Admin',
+            'email' => 'admin@dnsc.edu.ph',
             'password' => Hash::make('password'),
             'role' => 'admin',
-        ]);
-
-        // Create test voter user
-        User::create([
-            'name' => 'Test Voter',
-            'email' => 'voter@icsa.com',
-            'password' => Hash::make('password'),
-            'role' => 'voter',
-        ]);
-
-        // Create test candidate user
-        User::create([
-            'name' => 'Test Candidate',
-            'email' => 'candidate@icsa.com',
-            'password' => Hash::make('password'),
-            'role' => 'candidate',
         ]);
     }
 }
