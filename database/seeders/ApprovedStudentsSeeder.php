@@ -35,21 +35,21 @@ class ApprovedStudentsSeeder extends Seeder
         ]);
 
         ApprovedStudent::create([
-            'student_id' => '2024-00637',
-            'name' => 'AGAG, RUZEL JHON YGONIA',
-            'email' => 'agag.ruzel@dnscedu.onmicrosoft.com',
+            'student_id' => '2024-01202',
+            'name' => 'COLLADOS, JHON KYLE LAMBAN',
+            'email' => 'collados.jhonkyle@dnscedu.onmicrosoft.com',
             'course' => 'BSIT',
             'year_level' => 2,
-            'section' => 'B',
+            'section' => 'C',
         ]);
 
         ApprovedStudent::create([
-            'student_id' => '2024-00813',
+            'student_id' => '2023-01985',
             'name' => 'AGMOHOL, MELVIN JR. BASCO',
-            'email' => 'agmohol.melvin@dnscedu.onmicrosoft.com',
+            'email' => 'soco.alfredo@dnsc.edu.ph',
             'course' => 'BSIT',
             'year_level' => 2,
-            'section' => 'B',
+            'section' => 'C',
         ]);
 
         ApprovedStudent::create([
