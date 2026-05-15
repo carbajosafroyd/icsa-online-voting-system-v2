@@ -45,8 +45,8 @@ class ApprovedStudentsSeeder extends Seeder
 
         ApprovedStudent::create([
             'student_id' => '2023-01985',
-            'name' => 'AGMOHOL, MELVIN JR. BASCO',
-            'email' => 'soco.alfredo@dnsc.edu.ph',
+            'name' => 'SOCO, ALFREDO',
+            'email' => 'soco.alfredo@dnsc.edu.ph', 
             'course' => 'BSIT',
             'year_level' => 2,
             'section' => 'C',
