@@ -53,9 +53,9 @@ class ApprovedStudentsSeeder extends Seeder
         ]);
 
         ApprovedStudent::create([
-            'student_id' => '2024-00767',
-            'name' => 'AMANDOG, KIRBY GIAN COMIDA',
-            'email' => 'amandog.kirby@dnscedu.onmicrosoft.com',
+            'student_id' => '2024-00943',
+            'name' => 'LUZON, ED BERNARD',
+            'email' => 'luzon.edbernard@dnscedu.onmicrosoft.com',
             'course' => 'BSIT',
             'year_level' => 2,
             'section' => 'B',
