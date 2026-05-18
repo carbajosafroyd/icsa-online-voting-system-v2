@@ -26,36 +26,36 @@ class ApprovedStudentsSeeder extends Seeder
         ]);
 
         ApprovedStudent::create([
-            'student_id' => '2024-00802',
-            'name' => 'ACEDO, TRIZTAN MARCOS',
-            'email' => 'acedo.triztan@dnscedu.onmicrosoft.com',
+            'student_id' => '2024-01082',
+            'name' => 'DEMETERIO, ETHAN MAR D.',
+            'email' => 'demeterio.ethanmar@dnscedu.onmicrosoft.com',
             'course' => 'BSIT',
             'year_level' => 2,
-            'section' => 'B',
+            'section' => 'C',
         ]);
 
         ApprovedStudent::create([
-            'student_id' => '2024-00637',
-            'name' => 'AGAG, RUZEL JHON YGONIA',
-            'email' => 'agag.ruzel@dnscedu.onmicrosoft.com',
+            'student_id' => '2024-01202',
+            'name' => 'COLLADOS, JHON KYLE LAMBAN',
+            'email' => 'collados.jhonkyle@dnscedu.onmicrosoft.com',
             'course' => 'BSIT',
             'year_level' => 2,
-            'section' => 'B',
+            'section' => 'C',
         ]);
 
         ApprovedStudent::create([
-            'student_id' => '2024-00813',
-            'name' => 'AGMOHOL, MELVIN JR. BASCO',
-            'email' => 'agmohol.melvin@dnscedu.onmicrosoft.com',
+            'student_id' => '2023-01985',
+            'name' => 'SOCO, ALFREDO',
+            'email' => 'soco.alfredo@dnsc.edu.ph', 
             'course' => 'BSIT',
             'year_level' => 2,
-            'section' => 'B',
+            'section' => 'C',
         ]);
 
         ApprovedStudent::create([
-            'student_id' => '2024-00767',
-            'name' => 'AMANDOG, KIRBY GIAN COMIDA',
-            'email' => 'amandog.kirby@dnscedu.onmicrosoft.com',
+            'student_id' => '2024-00943',
+            'name' => 'LUZON, ED BERNARD',
+            'email' => 'luzon.edbernard@dnscedu.onmicrosoft.com',
             'course' => 'BSIT',
             'year_level' => 2,
             'section' => 'B',
