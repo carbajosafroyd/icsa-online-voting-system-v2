@@ -67,101 +67,67 @@ class VotingController extends Controller
 
     /**
      * Store votes (submit ballot)
+     *
+     * This method delegates all critical logic to the sp_cast_ballot stored
+     * procedure. The SP handles: voter locking (FOR UPDATE), duplicate vote
+     * checks, election status validation, candidate-position matching,
+     * max_selection enforcement, vote insertion, and vote count updates —
+     * all inside a single atomic database transaction.
+     *
+     * Laravel's job here is just to:
+     *   1. Validate the request shape (JSON structure)
+     *   2. Build the ballot string for the SP
+     *   3. Call the SP and handle the response
      */
     public function store(Request $request)
     {
         $user = Auth::user();
-        
-        // Validate request
+
+        // Validate the request structure (this is still Laravel's job)
         $validated = $request->validate([
             'election_id' => 'required|exists:elections,id',
-            'votes' => 'required|array|min:1', // At least 1 vote required
+            'votes' => 'required|array|min:1',
             'votes.*.position_id' => 'required|exists:positions,id',
             'votes.*.candidate_ids' => 'required|array|min:1',
             'votes.*.candidate_ids.*' => 'required|exists:candidates,id',
         ]);
 
-        // Get election
-        $election = Election::findOrFail($validated['election_id']);
-
-        // Validate election is active
-        if (!$election->isActive()) {
-            return redirect()->back()->withErrors([
-                'error' => 'This election is no longer active.'
-            ]);
-        }
-
-        // Check if already voted
-        $hasVoted = Vote::where('user_id', $user->id)
-            ->where('election_id', $election->id)
-            ->exists();
-
-        if ($hasVoted) {
-            return redirect()->back()->withErrors([
-                'error' => 'You have already voted in this election.'
-            ]);
-        }
-
-        // Validate each position's candidate selections
+        // Build the ballot string for the stored procedure
+        // Format: "positionId:candidateId,positionId:candidateId,..."
+        $ballotPairs = [];
         foreach ($validated['votes'] as $vote) {
-            $position = Position::findOrFail($vote['position_id']);
-            
-            // Check max_selection limit
-            if (count($vote['candidate_ids']) > $position->max_selection) {
-                return redirect()->back()->withErrors([
-                    'error' => "Too many candidates selected for position: {$position->name}. Maximum allowed: {$position->max_selection}"
-                ]);
-            }
-
-            // Validate candidates belong to this position
             foreach ($vote['candidate_ids'] as $candidateId) {
-                $candidate = Candidate::findOrFail($candidateId);
-                if ($candidate->position_id != $position->id) {
-                    return redirect()->back()->withErrors([
-                        'error' => 'Invalid candidate for position.'
-                    ]);
-                }
+                $ballotPairs[] = $vote['position_id'] . ':' . $candidateId;
             }
         }
+        $ballotString = implode(',', $ballotPairs);
 
-        // Use database transaction for atomicity
-        DB::beginTransaction();
-        
         try {
-            // Store all votes
-            foreach ($validated['votes'] as $vote) {
-                foreach ($vote['candidate_ids'] as $candidateId) {
-                    Vote::create([
-                        'user_id' => $user->id,
-                        'election_id' => $election->id,
-                        'position_id' => $vote['position_id'],
-                        'candidate_id' => $candidateId,
-                    ]);
+            // Call the stored procedure — it handles everything:
+            // locking, validation, insertion, and vote counting
+            DB::statement('CALL sp_cast_ballot(?, ?, ?)', [
+                $user->id,
+                $validated['election_id'],
+                $ballotString,
+            ]);
 
-                    // Increment candidate vote count
-                    $candidate = Candidate::find($candidateId);
-                    $candidate->increment('votes_count');
-                }
-            }
-
-            DB::commit();
-
-            // Redirect to receipt page
             return redirect()->route('voter.receipt', [
-                'election_id' => $election->id
+                'election_id' => $validated['election_id'],
             ])->with('success', 'Your vote has been submitted successfully!');
 
-        } catch (\Exception $e) {
-            DB::rollBack();
-            
+        } catch (\Illuminate\Database\QueryException $e) {
+            // The SP signals errors with SQLSTATE 45000 and descriptive messages
+            // e.g., "You have already cast your ballot.", "Election is not active.", etc.
+            $spMessage = $e->errorInfo[2] ?? null;
+
             \Log::error('Vote submission failed', [
                 'user_id' => $user->id,
-                'election_id' => $election->id,
-                'error' => $e->getMessage()
+                'election_id' => $validated['election_id'],
+                'error' => $e->getMessage(),
             ]);
-            
+
             return redirect()->back()->withErrors([
-                'error' => 'Failed to submit votes. Please try again.'
+                'error' => $spMessage ?? 'Failed to submit your vote. Please try again.',
             ]);
         }
     }
