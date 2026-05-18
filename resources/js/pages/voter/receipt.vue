@@ -93,7 +93,7 @@ const groupedVotes = props.votes.reduce((acc, vote) => {
                                     class="flex items-center gap-3 p-3 bg-white dark:bg-background rounded border dark:border-border"
                                 >
                                     <img 
-                                        :src="getCandidatePhoto(vote.candidate.photo)" 
+                                        :src="vote.candidate.photo_url" 
                                         :alt="vote.candidate.user.name"
                                         class="w-12 h-12 rounded-full object-cover"
                                     />

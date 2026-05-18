@@ -801,7 +801,7 @@ function copyPassword() {
               <tr v-for="candidate in props.candidates.data" :key="candidate.id" class="hover:bg-muted/50 transition">
                 <td class="py-3 px-4">
                   <img 
-                    :src="getPhotoUrl(candidate.photo)" 
+                    :src="candidate.photo_url" 
                     :alt="candidate.user.name"
                     class="w-12 h-12 rounded-full object-cover border-2"
                   />
@@ -1109,7 +1109,7 @@ function copyPassword() {
           <div>
             <label class="block text-sm font-medium mb-2">Current Photo</label>
             <img 
-              :src="getPhotoUrl(selectedCandidate.photo)" 
+              :src="selectedCandidate.photo_url" 
               :alt="selectedCandidate.user.name"
               class="w-24 h-24 rounded-lg object-cover border-2"
             />
@@ -1274,7 +1274,7 @@ function copyPassword() {
           <!-- Photo and Basic Info -->
           <div class="flex items-start gap-6">
             <img 
-              :src="getPhotoUrl(selectedCandidate.photo)" 
+              :src="selectedCandidate.photo_url" 
               :alt="selectedCandidate.user.name"
               class="w-32 h-32 rounded-lg object-cover border-2"
             />
