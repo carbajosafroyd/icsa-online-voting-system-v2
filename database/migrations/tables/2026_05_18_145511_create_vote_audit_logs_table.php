@@ -13,11 +13,20 @@ return new class extends Migration
     {
         Schema::create('vote_audit_logs', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('vote_id');
+            $table->unsignedBigInteger('election_id');
+            $table->string('election_title');
             $table->unsignedBigInteger('user_id');
-            $table->string('action'); // e.g., 'VOTE_CAST'
-            $table->string('db_user'); // the database user (via CURRENT_USER())
+            $table->string('student_id');
+            $table->string('user_name');
+            $table->string('user_email');
+            $table->string('course');
+            $table->string('year_level');
+            $table->string('section');
+            $table->string('action'); // e.g., 'VOTED'
             $table->timestamp('created_at')->useCurrent();
+            
+            // Optional: Keep a reference to the first vote ID of the ballot
+            $table->unsignedBigInteger('vote_id')->nullable();
         });
     }
 
