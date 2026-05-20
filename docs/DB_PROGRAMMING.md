@@ -48,7 +48,7 @@ END
 
 We use **Views** to simplify complex reporting queries. This allows the Laravel developer to simply query `SELECT * FROM vw_live_results` instead of writing 10-line JOIN statements.
 
-*   **`vw_election_results`**: Joins Candidates, Users, and Positions to show real-time standings.
+*   **`vw_election_results`**: Joins Candidates, Users, and Positions to show real-time standings. [Detailed Documentation →](views/VW_ELECTION_RESULTS.md)
 *   **`vw_voter_turnout`**: Calculates percentages of votes cast per Year Level and Course.
 
 ---
