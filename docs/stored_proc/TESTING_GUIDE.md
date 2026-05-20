@@ -163,7 +163,7 @@ This verifies that if ANY part of the ballot fails, the ENTIRE ballot is cancell
 CALL sp_cast_ballot(5, 1, '1:1,2:999');
 ```
 
-❌ **Expected Error:** (something about invalid candidate)
+❌ **Expected Error:** #1644 - Invalid candidate for this position.
 
 **Verify NO partial data was saved:**
 
