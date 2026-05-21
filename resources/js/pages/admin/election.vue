@@ -17,7 +17,8 @@ interface Election {
     start_datetime: string;
     end_datetime: string;
     is_active: boolean;
-    status: 'scheduled' | 'active' | 'ended';
+    is_archived: boolean;
+    status: 'scheduled' | 'active' | 'ended' | 'archived';
     positions_count: number;
     candidates_count: number;
     votes_count: number;
@@ -39,6 +40,7 @@ const editMode = ref(false);
 const deleteConfirmOpen = ref(false);
 const activateConfirmOpen = ref(false);
 const deactivateConfirmOpen = ref(false);
+const archiveConfirmOpen = ref(false);
 const selectedElection = ref<Election | null>(null);
 
 const form = useForm({
@@ -77,6 +79,11 @@ const openActivateConfirm = (election: Election) => {
 const openDeactivateConfirm = (election: Election) => {
     selectedElection.value = election;
     deactivateConfirmOpen.value = true;
+};
+
+const openArchiveConfirm = (election: Election) => {
+    selectedElection.value = election;
+    archiveConfirmOpen.value = true;
 };
 
 const submitForm = () => {
@@ -143,6 +150,23 @@ const deactivateElection = () => {
             onSuccess: () => {
                 deactivateConfirmOpen.value = false;
                 selectedElection.value = null;
+            }
+        });
+    }
+};
+
+const archiveElection = () => {
+    if (selectedElection.value) {
+        router.post(`/admin/election/${selectedElection.value.id}/archive`, {}, {
+            preserveScroll: true,
+            preserveState: false,
+            onSuccess: () => {
+                archiveConfirmOpen.value = false;
+                selectedElection.value = null;
+            },
+            onError: (errors: any) => {
+                console.error('Archive error:', errors);
+                alert(errors.error || 'Failed to archive election. Data may have already been archived.');
             }
         });
     }
@@ -320,6 +344,27 @@ const breadcrumbs: BreadcrumbItem[] = [
                     </div>
                 </div>
             </Modal>
+
+            <!-- Archive Confirmation Modal -->
+            <Modal v-model="archiveConfirmOpen">
+                <div class="text-center">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900/20">
+                        <Icon name="archive" class="h-6 w-6 text-amber-600 dark:text-amber-400" />
+                    </div>
+                    <h3 class="mt-4 text-lg font-semibold">Archive Election</h3>
+                    <p class="mt-2 text-sm text-muted-foreground">
+                        Are you sure you want to archive "{{ selectedElection?.title }}"? 
+                        This will move all votes to history and clear them from the active database. 
+                        <strong>This action cannot be undone.</strong>
+                    </p>
+                    <div class="mt-6 flex justify-center gap-3">
+                        <Button variant="ghost" @click="archiveConfirmOpen = false">Cancel</Button>
+                        <Button variant="default" class="bg-amber-600 hover:bg-amber-700 text-white" @click="archiveElection">
+                            Archive Data
+                        </Button>
+                    </div>
+                </div>
+            </Modal>
         </div>
 
         <!-- Empty State -->
@@ -359,10 +404,12 @@ const breadcrumbs: BreadcrumbItem[] = [
                             ? 'bg-green-50 text-green-700 ring-green-600/20 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-500/30'
                             : election.status === 'scheduled'
                             ? 'bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/30'
+                            : election.status === 'archived'
+                            ? 'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-400 dark:ring-amber-500/30'
                             : 'bg-muted text-muted-foreground ring-border'
                             ]">
-                            <span class="h-1.5 w-1.5 rounded-full" :class="election.status === 'active' ? 'bg-green-600 dark:bg-green-400 animate-pulse' : election.status === 'scheduled' ? 'bg-blue-600 dark:bg-blue-400' : 'bg-muted-foreground'" />
-                                {{ election.status === 'active' ? 'Live' : election.status === 'scheduled' ? 'Scheduled' : 'Ended' }}
+                            <span class="h-1.5 w-1.5 rounded-full" :class="election.status === 'active' ? 'bg-green-600 dark:bg-green-400 animate-pulse' : election.status === 'scheduled' ? 'bg-blue-600 dark:bg-blue-400' : election.status === 'archived' ? 'bg-amber-600 dark:bg-amber-400' : 'bg-muted-foreground'" />
+                                {{ election.status === 'active' ? 'Live' : election.status === 'scheduled' ? 'Scheduled' : election.status === 'archived' ? 'Archived' : 'Ended' }}
                             </span>
                         </div>
                             <p class="text-sm text-muted-foreground mb-4">{{ election.description || 'No description provided' }}</p>
@@ -442,8 +489,18 @@ const breadcrumbs: BreadcrumbItem[] = [
                         End Election
                     </button>
 
-                    <!-- Edit Button (for all elections) -->
+                    <!-- Archive Button (for ended elections) -->
                     <button 
+                        v-if="election.status === 'ended' && !election.is_archived"
+                        @click="openArchiveConfirm(election)"
+                        class="inline-flex items-center justify-center gap-2 rounded-lg border bg-amber-600 text-white px-4 py-2 text-sm font-medium hover:bg-amber-700 transition-colors">
+                        <Icon name="archive" class="h-4 w-4" />
+                        Archive Election
+                    </button>
+
+                    <!-- Edit Button (for all non-archived elections) -->
+                    <button 
+                        v-if="!election.is_archived"
                         @click="openEditModal(election)"
                         class="inline-flex items-center justify-center gap-2 rounded-lg border bg-card hover:bg-accent px-4 py-2 text-sm font-medium transition-colors">
                         <Icon name="edit" class="h-4 w-4" />

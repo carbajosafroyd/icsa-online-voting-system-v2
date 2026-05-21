@@ -15,12 +15,14 @@ class Election extends Model
         'start_datetime',
         'end_datetime',
         'is_active',
+        'is_archived',
     ];
 
     protected $casts = [
         'start_datetime' => 'datetime',
         'end_datetime' => 'datetime',
         'is_active' => 'boolean',
+        'is_archived' => 'boolean',
     ];
 
     public function positions()
@@ -91,7 +93,9 @@ class Election extends Model
 
     public function getStatusAttribute()
     {
-        if ($this->hasEnded()) {
+        if ($this->is_archived) {
+            return 'archived';
+        } elseif ($this->hasEnded()) {
             return 'ended';
         } elseif ($this->hasStarted() && $this->is_active) {
             return 'active';

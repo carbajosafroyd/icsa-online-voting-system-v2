@@ -16,6 +16,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VotingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CandidateController;
+use App\Http\Controllers\ArchiveController;
 
 
 Route::view('/', 'index')->name('home');
@@ -53,6 +54,12 @@ Route::prefix('admin')->middleware(['auth', 'verified', 'admin'])->group(functio
     Route::delete('election/{election}',[ElectionController::class, 'destroy'])->name('admin.election.destroy');
     Route::post('election/{election}/activate',[ElectionController::class, 'activate'])->name('admin.election.activate');
     Route::post('election/{election}/deactivate',[ElectionController::class, 'deactivate'])->name('admin.election.deactivate');
+    Route::post('election/{election}/archive',[ElectionController::class, 'archive'])->name('admin.election.archive');
+
+    // Archive Portal Routes
+    Route::get('archive', [ArchiveController::class, 'index'])->name('admin.archive.index');
+    Route::get('archive/{election}', [ArchiveController::class, 'show'])->name('admin.archive.show');
+    Route::get('archive/{election}/export', [ArchiveController::class, 'export'])->name('admin.archive.export');
     
     // Voters Routes (Read-only)
     Route::get('voters',[VotersController::class, 'index'])->name('admin.voters');
