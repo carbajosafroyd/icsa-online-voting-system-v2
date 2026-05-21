@@ -5,10 +5,19 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    SidebarMenuSub,
+    SidebarMenuSubButton,
+    SidebarMenuSubItem,
 } from '@/components/ui/sidebar';
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 import { urlIsActive } from '@/lib/utils';
 import { type NavItem } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
+import { ChevronRight } from 'lucide-vue-next';
 
 defineProps<{
     items: NavItem[];
@@ -21,18 +30,56 @@ const page = usePage();
     <SidebarGroup class="px-2 py-0">
         <SidebarGroupLabel>Platform</SidebarGroupLabel>
         <SidebarMenu>
-            <SidebarMenuItem class="py-0.5" v-for="item in items" :key="item.title">
-                <SidebarMenuButton
+            <template v-for="item in items" :key="item.title">
+                <!-- If item has sub-items, render as collapsible -->
+                <Collapsible
+                    v-if="item.items && item.items.length"
                     as-child
-                    :is-active="urlIsActive(item.href, page.url)"
-                    :tooltip="item.title"
+                    :default-open="item.items.some(sub => urlIsActive(sub.href, page.url))"
+                    class="group/collapsible"
                 >
-                    <Link :href="item.href">
-                        <component :is="item.icon" />
-                        <span>{{ item.title }}</span>
-                    </Link>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <CollapsibleTrigger as-child>
+                            <SidebarMenuButton 
+                                :tooltip="item.title" 
+                                :isActive="item.items.some(sub => urlIsActive(sub.href, page.url))"
+                            >
+                                <component :is="item.icon" v-if="item.icon" />
+                                <span>{{ item.title }}</span>
+                                <ChevronRight class="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                            </SidebarMenuButton>
+                        </CollapsibleTrigger>
+                        <CollapsibleContent>
+                            <SidebarMenuSub>
+                                <SidebarMenuSubItem v-for="subItem in item.items" :key="subItem.title">
+                                    <SidebarMenuSubButton 
+                                        as-child 
+                                        :isActive="urlIsActive(subItem.href, page.url)"
+                                    >
+                                        <Link :href="subItem.href" class="w-full">
+                                            <span>{{ subItem.title }}</span>
+                                        </Link>
+                                    </SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                            </SidebarMenuSub>
+                        </CollapsibleContent>
+                    </SidebarMenuItem>
+                </Collapsible>
+
+                <!-- Otherwise render as simple link -->
+                <SidebarMenuItem v-else>
+                    <SidebarMenuButton
+                        as-child
+                        :isActive="urlIsActive(item.href, page.url)"
+                        :tooltip="item.title"
+                    >
+                        <Link :href="item.href">
+                            <component :is="item.icon" v-if="item.icon" />
+                            <span>{{ item.title }}</span>
+                        </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </template>
         </SidebarMenu>
     </SidebarGroup>
 </template>

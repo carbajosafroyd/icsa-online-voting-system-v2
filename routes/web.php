@@ -16,7 +16,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VotingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CandidateController;
-
+use App\Http\Controllers\AuditLogController;
 
 Route::view('/', 'index')->name('home');
 
@@ -77,6 +77,10 @@ Route::prefix('admin')->middleware(['auth', 'verified', 'admin'])->group(functio
     Route::post('position',[PositionController::class, 'store'])->name('admin.position.store');
     Route::put('position/{position}',[PositionController::class, 'update'])->name('admin.position.update');
     Route::delete('position/{position}',[PositionController::class, 'destroy'])->name('admin.position.destroy');
+
+    // Audit Log Routes
+    Route::get('logs/votes', [AuditLogController::class, 'voteLogs'])->name('admin.logs.votes');
+    Route::get('logs/activity', [AuditLogController::class, 'activityLogs'])->name('admin.logs.activity');
 });
 
 // Voter Routes
