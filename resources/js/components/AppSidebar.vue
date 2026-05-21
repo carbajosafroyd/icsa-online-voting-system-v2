@@ -14,7 +14,7 @@ import {
 import admin from '@/routes/admin';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid, ChartColumnBig, Network, Users, User, Bell, Briefcase  } from 'lucide-vue-next';
+import { BookOpen, Folder, LayoutGrid, ChartColumnBig, Network, Users, User, Bell, Briefcase, ScrollText  } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
 
 const mainNavItems: NavItem[] = [
@@ -53,7 +53,21 @@ const mainNavItems: NavItem[] = [
         href: admin.announcement.url(),
         icon: Bell,
     },
-    
+    {
+        title: 'Logs',
+        href: '#',
+        icon: ScrollText,
+        items: [
+            {
+                title: 'Vote Audit Logs',
+                href: admin.logs.votes.url(),
+            },
+            {
+                title: 'Activity Logs',
+                href: admin.logs.activity.url(),
+            },
+        ],
+    },
 ];
 
 const footerNavItems: NavItem[] = [
@@ -71,7 +85,7 @@ const footerNavItems: NavItem[] = [
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
-                        <Link :admin.dashboard.url()">
+                        <Link :href="admin.dashboard.url()">
                             <AppLogo />
                         </Link>
                     </SidebarMenuButton>
