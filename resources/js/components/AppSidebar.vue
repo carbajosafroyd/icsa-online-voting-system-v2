@@ -29,11 +29,6 @@ const mainNavItems: NavItem[] = [
         icon: ChartColumnBig,
     },
     {
-        title: 'Analytics',
-        href: '/admin/analytics',
-        icon: TrendingUp,
-    },
-    {
         title: 'Election',
         href: admin.election.url(),
         icon: Network,
@@ -57,6 +52,11 @@ const mainNavItems: NavItem[] = [
         title: 'Announcement',
         href: admin.announcement.url(),
         icon: Bell,
+    },
+    {
+        title: 'Analytics',
+        href: '/admin/analytics',
+        icon: TrendingUp,
     },
     {
         title: 'Logs',
