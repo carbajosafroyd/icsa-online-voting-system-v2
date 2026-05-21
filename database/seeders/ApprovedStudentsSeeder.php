@@ -38,8 +38,8 @@ class ApprovedStudentsSeeder extends Seeder
             'student_id' => '2024-01202',
             'name' => 'COLLADOS, JHON KYLE LAMBAN',
             'email' => 'collados.jhonkyle@dnscedu.onmicrosoft.com',
-            'course' => 'BSIT',
-            'year_level' => 2,
+            'course' => 'BSIS',
+            'year_level' => 4,
             'section' => 'C',
         ]);
 

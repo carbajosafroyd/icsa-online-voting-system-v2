@@ -16,6 +16,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VotingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CandidateController;
+use App\Http\Controllers\AnalyticsController;
 
 
 Route::view('/', 'index')->name('home');
@@ -45,6 +46,8 @@ Route::prefix('admin')->middleware(['auth', 'verified', 'admin'])->group(functio
     Route::get('dashboard', [DashboardController::class, 'adminDashboard'])->name('admin.dashboard');
 
     Route::get('result',[ResultController::class, 'result'])->name('admin.result');
+
+    Route::get('analytics', [AnalyticsController::class, 'index'])->name('admin.analytics');
     
     // Election Routes
     Route::get('election',[ElectionController::class, 'election'])->name('admin.election');
