@@ -4,13 +4,15 @@ As the Technical Lead, you are now moving from the "Foundation" to "Feature Exce
 
 ---
 
-## 👨‍💻 Stored Procedures: The Data Lifecycle 
+## 👨‍💻 Stored Procedures: The Data Lifecycle (Lead's Task)
 **Feature:** `sp_archive_election`
 *   **The Logic:** 
     1.  Copy all data from `votes` for a specific `election_id` into a `votes_history` table.
     2.  Delete the original data from `votes`.
-    3.  Mark the election as `status = 'archived'`.
-*   **Why it Matters:** Demonstrates **Data Lifecycle Management**. It proves you know how to keep a production database from getting "bloated" and slow over time.
+    3.  Mark the election as `is_archived = 1`.
+*   **Archiving Strategy:** Manual One-Way Trigger.
+    *   The Admin Dashboard will display an "Archive" button on closed election cards.
+    *   Once clicked, data moves permanently to history. There is no "Un-archive" to keep the logic clean and robust.
 
 ---
 
@@ -20,16 +22,16 @@ As the Technical Lead, you are now moving from the "Foundation" to "Feature Exce
     *   Create a trigger `BEFORE UPDATE` on the `users` and `voter_profiles` table.
     *   Log exactly what changed (e.g., `Old Email -> New Email`).
     *   Record who did it and the timestamp.
-*   **Why it Matters:** This is **Forensic Auditing**. If a student claims their vote was changed or their account was hacked, the database has the proof.
+*   **Why it Matters:** This is **Forensic Auditing**. If a student claims their account was modified without permission, the database has the proof.
 
 ---
 
 ## 👨‍💻 Views: Business Intelligence Dashboard (Groupmate's Task)
 **Feature:** `vw_voter_turnout` (Enhanced)
 *   **The Logic:** 
-    *   Add more columns to the view for filtering: `department`, `gender` (if available), `registration_date`.
-    *   Build a dedicated **Admin Analytics Page** in Vue.
-    *   **Features:** Filter by Course, Year Level, and Section. Show "Participation Rate" as a progress bar.
+    *   Add more columns to the view for filtering: `course`, `year_level`, `section`.
+    *   Build a dedicated **Admin Analytics Page** using **Chart.js**.
+    *   **Features:** Filter by Course, Year Level, and Section. Show "Participation Rate" as dynamic charts.
 *   **Why it Matters:** This is **Real-time Analytics**. It transforms raw data into actionable insights for the school.
 
 ---
@@ -37,9 +39,10 @@ As the Technical Lead, you are now moving from the "Foundation" to "Feature Exce
 ## 👨‍💻 Indexing: The "Under the Hood" Speed (New Goal)
 Even though you don't have a plan for indexes yet, they are **mandatory** for this course. You should implement:
 1.  **Composite Index on `voter_profiles`:** `(course, year_level, section)`.
-    *   *Rationale:* This speeds up your new Analytics View filters.
-2.  **Full-Text Index on `candidates`:** On the `platform` column.
-    *   *Rationale:* Allows voters to search for keywords in candidates' platforms (e.g., "Scholarship") using `MATCH...AGAINST`.
+    *   *Rationale:* This speeds up your new Analytics View filters and Chart.js data fetching.
+2.  **Indexing on `votes`:** `(election_id, position_id)`.
+    *   *Rationale:* Ensures that even as the `votes` table grows, the `sp_archive_election` stays lightning fast.
+
 
 ---
 
