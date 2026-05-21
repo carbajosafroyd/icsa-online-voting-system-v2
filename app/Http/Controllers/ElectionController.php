@@ -27,6 +27,7 @@ class ElectionController extends Controller
                     'start_datetime' => $election->start_datetime,
                     'end_datetime' => $election->end_datetime,
                     'is_active' => $election->is_active,
+                    'is_archived' => $election->is_archived,
                     'status' => $this->getElectionStatus($election),
                     'positions_count' => $election->positions_count,
                     'candidates_count' => $election->candidates_count,
@@ -90,9 +91,27 @@ class ElectionController extends Controller
     }
 
     public function deactivate(Election $election) {
-        $election->update(['is_active' => false]);
+        $election->update([
+            'is_active' => false,
+            'end_datetime' => now(),
+        ]);
 
         return redirect()->back()->with('success', 'Election ended successfully');
+    }
+
+    /**
+     * Archive a closed election using the stored procedure
+     */
+    public function archive(Election $election) {
+        try {
+            // Call our Advanced DB Stored Procedure
+            DB::statement('CALL sp_archive_election(?)', [$election->id]);
+
+            return redirect()->back()->with('success', 'Election data has been moved to history and archived successfully.');
+        } catch (\Exception $e) {
+            \Log::error('Archiving error: ' . $e->getMessage());
+            return redirect()->back()->withErrors(['error' => 'Failed to archive: ' . $e->getMessage()]);
+        }
     }
 
     private function hasStarted($election) {
@@ -100,6 +119,10 @@ class ElectionController extends Controller
     }
 
     private function getElectionStatus($election) {
+        if ($election->is_archived) {
+            return 'archived';
+        }
+
         if (!$election->start_datetime || !$election->end_datetime) {
             return 'scheduled';
         }

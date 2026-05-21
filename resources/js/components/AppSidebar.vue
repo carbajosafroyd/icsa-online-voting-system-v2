@@ -15,6 +15,7 @@ import admin from '@/routes/admin';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import { BookOpen, Folder, LayoutGrid, ChartColumnBig, Network, Users, User, Bell, Briefcase, ScrollText  } from 'lucide-vue-next';
+import { BookOpen, Folder, LayoutGrid, ChartColumnBig, Network, Users, User, Bell, Briefcase, Archive } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
 
 const mainNavItems: NavItem[] = [
@@ -67,6 +68,9 @@ const mainNavItems: NavItem[] = [
                 href: admin.logs.activity.url(),
             },
         ],
+        title: 'Archive',
+        href: '/admin/archive',
+        icon: Archive,
     },
 ];
 
