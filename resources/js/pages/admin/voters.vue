@@ -338,7 +338,7 @@ function goToPage(page: number) {
                 </td>
 
                 <td class="py-3 px-4 max-w-xs truncate">
-                  {{ voter.course }} {{ voter.year_level }}{{ voter.section }}
+                  {{ voter.course }} {{ voter.year_level.replace(/[^0-9]/g, '') }}{{ voter.section }}
                 </td>
 
                 <td class="py-3 px-4">

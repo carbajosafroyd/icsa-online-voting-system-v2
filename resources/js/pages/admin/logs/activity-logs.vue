@@ -222,7 +222,7 @@ function goToPage(page: number) {
                   <div class="text-xs text-muted-foreground">{{ log.student_id || 'N/A' }} | {{ log.user_email }}</div>
                 </td>
                 <td class="py-3 px-4">
-                  <span v-if="log.course">{{ log.course }} {{ log.year_level }}{{ log.section }}</span>
+                  <span v-if="log.course">{{ log.course }} {{ log.year_level.replace(/[^0-9]/g, '') }}{{ log.section }}</span>
                   <span v-else class="text-muted-foreground italic text-xs">No profile data</span>
                 </td>
                 <td class="py-3 px-4">

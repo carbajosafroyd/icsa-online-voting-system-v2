@@ -13,6 +13,7 @@ class Candidate extends Model
 
     protected $fillable = [
         'user_id',
+        'student_id',
         'election_id',
         'position_id',
         'partylist',

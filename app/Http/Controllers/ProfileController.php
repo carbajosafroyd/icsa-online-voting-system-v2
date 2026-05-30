@@ -70,7 +70,7 @@ class ProfileController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,' . Auth::id(),
             'program' => 'required|string|in:BSIT,BSIS',
-            'year' => 'required|string|in:1st Year,2nd Year,3rd Year,4th Year',
+            'year' => 'required|string|in:1,2,3,4',
             'section' => 'nullable|string|max:10'
         ]);
         
