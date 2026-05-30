@@ -30,8 +30,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::disableForeignKeyConstraints();
         Schema::table('votes', function (Blueprint $table) {
             $table->dropUnique('unique_vote_per_user_position');
         });
+        Schema::enableForeignKeyConstraints();
     }
 };
