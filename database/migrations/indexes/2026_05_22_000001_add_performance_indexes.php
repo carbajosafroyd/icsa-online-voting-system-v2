@@ -43,6 +43,8 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::disableForeignKeyConstraints();
+
         Schema::table('voter_profiles', function (Blueprint $table) {
             $table->dropIndex('idx_voter_demographics');
         });
@@ -58,5 +60,7 @@ return new class extends Migration
         Schema::table('activity_logs', function (Blueprint $table) {
             $table->dropIndex('idx_log_search');
         });
+
+        Schema::enableForeignKeyConstraints();
     }
 };
