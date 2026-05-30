@@ -34,7 +34,7 @@ return new class extends Migration
                     )
                     VALUES (
                         NEW.id, @auth_user_id, @auth_user_name, NEW.name, NEW.email, 
-                        "CREATED", CONCAT("Admin ", @auth_user_name, " created a new administrator account: ", NEW.name), NOW()
+                        "CREATED", CONCAT("Admin ", IFNULL(@auth_user_name, "System"), " created a new administrator account: ", NEW.name), NOW()
                     );
                 END IF;
             END
@@ -201,7 +201,7 @@ return new class extends Migration
                 )
                 VALUES (
                     NEW.user_id, @auth_user_id, @auth_user_name, v_name, v_email, NEW.student_id, 
-                    NEW.course, NEW.year_level, NEW.section, "CREATED", CONCAT("Admin ", @auth_user_name, " assigned ", v_name, " as candidate for ", v_pos, " in ", v_elec), NOW()
+                    NEW.course, NEW.year_level, NEW.section, "CREATED", CONCAT("Admin ", IFNULL(@auth_user_name, "System"), " assigned ", v_name, " as candidate for ", v_pos, " in ", v_elec), NOW()
                 );
             END
         ');

@@ -17,9 +17,9 @@ class ApprovedStudentsSeeder extends Seeder
         DB::table('approved_students')->truncate();
 
         ApprovedStudent::create([
-            'student_id' => '2024-00633',
-            'name' => 'CARBAJOSA, FROYD DUGOY',
-            'email' => 'carbajosa.froyd@dnscedu.onmicrosoft.com',
+            'student_id' => '2024-00579',
+            'name' => 'AMOGUIS, CLEMM BATUCAN',
+            'email' => 'amoguis.clemm@dnscedu.onmicrosoft.com',
             'course' => 'BSIT',
             'year_level' => 2,
             'section' => 'B',
@@ -61,14 +61,9 @@ class ApprovedStudentsSeeder extends Seeder
             'section' => 'B',
         ]);
 
-        ApprovedStudent::create([
-            'student_id' => '2024-00579',
-            'name' => 'AMOGUIS, CLEMM BATUCAN',
-            'email' => 'amoguis.clemm@dnscedu.onmicrosoft.com',
-            'course' => 'BSIT',
-            'year_level' => 2,
-            'section' => 'B',
-        ]);
+        
+
+        
 
         ApprovedStudent::create([
             'student_id' => '2024-00393',
@@ -326,6 +321,15 @@ class ApprovedStudentsSeeder extends Seeder
             'student_id' => '2024-00699',
             'name' => 'VILLAR, RAFAEL MAR LAMINTAC',
             'email' => 'villar.rafael@dnscedu.onmicrosoft.com',
+            'course' => 'BSIT',
+            'year_level' => 2,
+            'section' => 'B',
+        ]);
+
+        ApprovedStudent::create([
+            'student_id' => '2024-00633',
+            'name' => 'CARBAJOSA, FROYD DUGOY',
+            'email' => 'carbajosa.froyd@dnscedu.onmicrosoft.com',
             'course' => 'BSIT',
             'year_level' => 2,
             'section' => 'B',
