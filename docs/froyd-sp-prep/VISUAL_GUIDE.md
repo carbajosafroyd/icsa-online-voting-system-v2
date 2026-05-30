@@ -1,43 +1,40 @@
-# 🕵️ Forensic Visuals Guide (The "A+" Visual Evidence)
+# 🕵️ Simple Visual Guide & Q&A
 
-To get the highest marks in **Complexity and Composition**, you must show the instructor what's happening *under the hood*. Prepare these two visuals for your demo.
-
----
-
-## 🖼️ Visual 1: The "Double-Click Protection" Proof
-**Goal:** Show that you understand Pessimistic Locking.
-
-1.  **Open the Procedure code** in your SQL editor.
-2.  **Highlight this specific block:**
-    ```sql
-    SELECT has_voted INTO v_has_voted
-    FROM voter_profiles
-    WHERE user_id = p_user_id
-    FOR UPDATE; -- <--- HIGHLIGHT THIS
-    ```
-3.  **The Talking Point:** 
-    *"I want to highlight the `FOR UPDATE` clause here. This isn't a normal SELECT. This puts an exclusive lock on the voter's row at the storage engine level. It forces concurrent requests to queue up, making our system physically immune to duplicate votes."*
+Use this guide to show the instructor exactly where the "Advanced" work is, without using confusing jargon.
 
 ---
 
-## 🖼️ Visual 2: The "Atomic Cleanup" Proof
-**Goal:** Show how `sp_archive_election` handles thousands of records safely.
+## 🖼️ Visual 1: Showing the Double-Vote Protection
+**Focal Point:** Point your mouse at `FOR UPDATE` in the code.
 
-1.  **Open the Archiving Procedure.**
-2.  **Highlight this specific block:**
-    ```sql
-    INSERT INTO votes_history (...) SELECT ... FROM votes;
-    DELETE FROM votes WHERE election_id = p_election_id;
-    ```
-3.  **The Talking Point:** 
-    *"Our Archiving procedure uses a 'Bulk Move' pattern. Instead of row-by-row deletion which is slow, we use set-based logic. Most importantly, because it is wrapped in a `START TRANSACTION`, if the `DELETE` fails after the `INSERT`, the entire operation reverts. We never risk losing data or leaving the database in a partial state."*
+**What to say:**
+"Here is where we stop double-voting. This line tells the database to 'lock' the voter's account for a split second while they are voting. If they click the button twice, the database sees this lock and makes the second request wait until the first one is finished. This is way safer than just checking it in the website code."
 
 ---
 
-## 📊 Visual 3: The "Sealed" State
-**Goal:** Show how the database state controls the entire UI.
+## 🖼️ Visual 2: Showing the All-or-Nothing Rule
+**Focal Point:** Point at `START TRANSACTION` and `ROLLBACK`.
 
-1.  **Open the `elections` table.**
-2.  **Show the `is_archived` column** set to `1`.
-3.  **The Talking Point:** 
-    *"We implemented a 'Finite State Machine' in our database. The `is_archived` bit acts as a logical gateway. Once the database seals this record, our application-level logic automatically disables all editing features across the entire system. The Database is the 'Single Source of Truth' for the election's lifecycle."*
+**What to say:**
+"We made sure the database follows the 'All-or-Nothing' rule. If anything goes wrong—like the power going out or a database error—this `ROLLBACK` command tells the database to undo every vote in that ballot. This makes sure no one ends up with a broken or half-saved vote."
+
+---
+
+## 🖼️ Visual 3: Showing the Archiving Move
+**Focal Point:** Point at `INSERT INTO votes_history ... SELECT`.
+
+**What to say:**
+"For our history system, we didn't just delete old data. We used this command to 'bulk move' everything to a separate table. It’s like moving old files into archive storage so our main table stays clean and fast for the next election."
+
+---
+
+## 🙋 Likely Questions & Simple Answers
+
+**Q: Why use a Stored Procedure?**
+*   **Simple Answer:** "It keeps our rules inside the database. That way, no matter how someone tries to save data, the database always follows our security checks. It's also much faster."
+
+**Q: Why not just use normal PHP code?**
+*   **Simple Answer:** "Website code can be slow and sometimes lets two people do the same thing at once (race conditions). By doing it in SQL, the database engine handles everything safely in one go."
+
+**Q: What is the history table for?**
+*   **Simple Answer:** "It's for 'Data Warehousing'. It lets us keep old records for years without making our current live voting slow."

@@ -45,7 +45,7 @@ This guide ensures each member is a "Subject Matter Expert" for their assigned D
 
 ## 📅 Presentation Flow (OBS Scene Structure)
 
-1.  **Scene 1: Introduction (Slide 1)**
+1.  **Scene 1: Introduction (Slide 1)** 
     *   Lead introduces the team and project title.
 2.  **Scene 2: High-Level (Slides 2-3)**
     *   Brief overview of why this system was built (transition from manual/Google Forms).

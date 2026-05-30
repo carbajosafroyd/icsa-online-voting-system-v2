@@ -1,47 +1,42 @@
-# 🎙️ Stored Procedure Defense Script (Froyd's Guide)
+# 🎙️ Stored Procedure Script (Simple & High-Scoring)
 
-> **"Mastering Atomicity and Engine-Level Logic in Voting Systems."**
-
-This script is designed to make you look like a Senior Database Engineer during your recorded demo. Use these specific segments as you click through the UI and SQL console.
+> **Goal:** Explain the hard work we did in the database using clear, simple words that prove we know our stuff.
 
 ---
 
-## 🎬 Part 1: The Vote Casting Demo (`sp_cast_ballot`)
+## 🎬 Part 1: Voting Engine (`sp_cast_ballot`)
 
-### **The Setup:**
-1.  Open the Voter Dashboard.
-2.  Prepare a ballot with multiple candidates selected.
+### **What to do:**
+1.  Open the **Voter Dashboard**.
+2.  Pick your candidates.
+3.  Have **phpMyAdmin** open in another tab with the code visible.
 
-### **The "Script":**
-*"For my part of the technical demonstration, I will be explaining the 'Heart' of the system: our Stored Procedures. Most standard web apps handle voting in PHP, which is prone to race conditions. We have moved 100% of this logic into the MySQL engine using `sp_cast_ballot`."*
+### **What to say:**
+"For my part, I'll demo how we made the voting process super safe. Most websites just save one vote at a time using simple code. But for this project, we built a **Stored Procedure** called `sp_cast_ballot`. This means the logic lives inside the database itself."
 
-**(Click 'Submit Vote' and instantly switch to the phpMyAdmin SQL window)**
+**(Click 'Submit Vote' and switch to phpMyAdmin)**
 
-*"Notice what happened here. Our procedure doesn't just save a row. It executes a **String-Parsing Loop** using the `SUBSTRING_INDEX` function to process an entire multi-position ballot in a single database round-trip. We implemented **Pessimistic Locking** using `SELECT ... FOR UPDATE` to physically prevent a student from double-voting if they click 'Submit' twice simultaneously. This ensures absolute **Atomicity**—all votes in this ballot are saved, or none are."*
-
----
-
-## 🎬 Part 2: The Data Lifecycle Demo (`sp_archive_election`)
-
-### **The Setup:**
-1.  Open the Admin Elections page.
-2.  Find a "Closed" election.
-
-### **The "Script":**
-*"Beyond live voting, we also addressed **Data Lifecycle Management**. As the Technical Lead, I implemented `sp_archive_election` to handle our Data Warehousing requirements."*
-
-**(Click the amber 'Archive' button)**
-
-*"When I click this, the database initiates a high-speed migration. It moves thousands of records from our active transactional tables into a cold-storage `votes_history` table. This keeps our system high-performing over years of use by preventing table bloat. This process is protected by a **Transaction Handler**: if the connection drops during the move, the database automatically rolls back to prevent data loss."*
+"Inside this code, we made it do three important things:
+1.  **The Double-Click Protector:** We used `FOR UPDATE` to lock the voter's row. If a student tries to click 'Submit' twice really fast, the database makes the second click wait. This physically stops double-voting.
+2.  **The All-or-Nothing Rule:** We wrapped everything in a **Transaction**. If the internet cuts out while saving the 5 votes, the database will undo everything so it doesnt end up with a half-finished ballot. It's either 100% saved or 0%.
+3.  **The Loop:** The database actually 'unpacks' the ballot string and saves each vote one by one in a fast loop, which is much more efficient than the old way."
 
 ---
 
-## 🏛️ Top 3 "Pro" Terms to Drop:
-1.  **"Engine-Level Logic"**: Use this instead of saying "SQL code."
-2.  **"Pessimistic Row-Level Locking"**: Use this to explain the double-click protection.
-3.  **"Atomic State Transition"**: Use this to describe how the election moves from 'Ended' to 'Archived.'
+## 🎬 Part 2: Election Archiving (`sp_archive_election`)
+
+### **What to do:**
+1.  Open the **Admin Election page**.
+2.  Find an ended election and click the amber **Archive** button.
+
+### **What to say:**
+"we also built the **Archiving System**. Databases can get slow if they have years of old votes sitting in the main tables. To fix this, we created a stored procedure that moves old data to a separate 'History' table."
+
+"Also, we didn't just delete old data. We used this command to 'bulk move' everything to a separate table. It’s like moving old files into archive storage so our main table stays clean and fast for the next election."
+
+**(Click the Archive button and show the `votes_history` table)**
+
+"When I click this, the database instantly moves thousands of rows into our votes_history table. This keeps our main system fast and clean. It’s a one-way move also to ensures our history is safe and doesn't slow down the live voting."
 
 ---
 
-## 🧐 Technical Tip for your Video:
-When you show the code in phpMyAdmin, **highlight the `START TRANSACTION;` line**. This is the strongest visual proof that you are managing the database professionally.
