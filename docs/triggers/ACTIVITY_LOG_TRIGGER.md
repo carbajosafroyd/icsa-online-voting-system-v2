@@ -33,7 +33,8 @@ The system now tracks the entire lifecycle of an account.
 While the trigger tracks **when** a password is changed to detect potential account takeovers or unauthorized resets, it **never** logs the actual password hash. It only records the event: *"Account password was updated"*.
 
 ### 5. Forensic Account Recovery (Snapshotting)
-The `trg_before_user_delete` trigger captures a complete summary of the user and their demographics **before** they are purged. This ensures that even after a deletion, the system maintains a record of who was deleted and their associated student information.
+The `trg_before_user_delete` trigger is the system's "Black Box" recorder. It intelligently searches across multiple demographic tables (`voter_profiles` and `candidates`) to capture a complete summary of the user **before** they are purged. 
+- **Benefit:** Even if a user with no voter profile (like a direct candidate account) is deleted, the system still finds and logs their Student ID, Course, and Year Level from the candidate records. This ensures that forensic demographics are **never lost** on deletion.
 
 ---
 

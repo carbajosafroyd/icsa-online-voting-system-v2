@@ -103,6 +103,7 @@ class CandidatesController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
+            'student_id' => 'required|string|max:50',
             'election_id' => 'required|exists:elections,id',
             'position_id' => 'required|exists:positions,id',
             'partylist' => 'required|string|max:255',
@@ -157,6 +158,7 @@ class CandidatesController extends Controller
             // Create candidate
             $candidate = Candidate::create([
                 'user_id' => $user->id,
+                'student_id' => $validated['student_id'],
                 'election_id' => $validated['election_id'],
                 'position_id' => $validated['position_id'],
                 'partylist' => $validated['partylist'],
@@ -229,6 +231,7 @@ class CandidatesController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
+            'student_id' => 'required|string|max:50',
             'election_id' => 'required|exists:elections,id',
             'position_id' => 'required|exists:positions,id',
             'partylist' => 'required|string|max:255',
@@ -260,6 +263,7 @@ class CandidatesController extends Controller
 
             // Update candidate
             $candidate->update([
+                'student_id' => $validated['student_id'],
                 'election_id' => $validated['election_id'],
                 'position_id' => $validated['position_id'],
                 'partylist' => $validated['partylist'],

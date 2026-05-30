@@ -28,6 +28,7 @@ interface Position {
 interface Candidate {
   id: number;
   user_id: number;
+  student_id: string;
   election_id: number;
   position_id: number;
   partylist: string;
@@ -197,6 +198,7 @@ const generatedPassword = ref<string>('');
 const createFormData = ref({
   name: '',
   email: '',
+  student_id: '',
   election_id: null as number | null,
   position_id: null as number | null,
   partylist: '',
@@ -212,6 +214,7 @@ const createFormErrors = ref<Record<string, string>>({});
 
 const editForm = useForm({
   name: '',
+  student_id: '',
   election_id: null as number | null,
   position_id: null as number | null,
   partylist: '',
@@ -277,6 +280,7 @@ function openCreateModal() {
   createFormData.value = {
     name: '',
     email: '',
+    student_id: '',
     election_id: null,
     position_id: null,
     partylist: '',
@@ -295,6 +299,7 @@ function closeCreateModal() {
   createFormData.value = {
     name: '',
     email: '',
+    student_id: '',
     election_id: null,
     position_id: null,
     partylist: '',
@@ -321,6 +326,7 @@ function submitCreate() {
   const formData = new FormData();
   formData.append('name', createFormData.value.name);
   formData.append('email', createFormData.value.email);
+  formData.append('student_id', createFormData.value.student_id);
   formData.append('election_id', String(createFormData.value.election_id || ''));
   formData.append('position_id', String(createFormData.value.position_id || ''));
   formData.append('partylist', createFormData.value.partylist);
@@ -384,6 +390,7 @@ function submitCreate() {
 function openEditModal(candidate: Candidate) {
   selectedCandidate.value = candidate;
   editForm.name = candidate.user.name;
+  editForm.student_id = candidate.student_id || '';
   editForm.election_id = candidate.election_id;
   editForm.position_id = candidate.position_id;
   editForm.partylist = candidate.partylist;
@@ -418,6 +425,7 @@ function submitEdit() {
   const formData = new FormData();
   formData.append('_method', 'PUT');
   formData.append('name', editForm.name);
+  formData.append('student_id', editForm.student_id);
   formData.append('election_id', String(editForm.election_id || ''));
   formData.append('position_id', String(editForm.position_id || ''));
   formData.append('partylist', editForm.partylist);
@@ -825,7 +833,7 @@ function copyPassword() {
                 </td>
 
                 <td class="py-3 px-4">
-                  {{ candidate.course }} {{ candidate.year_level }}{{ candidate.section }}
+                  {{ candidate.course }} {{ candidate.year_level.replace(/[^0-9]/g, '') }}{{ candidate.section }}
                 </td>
 
                 <td class="py-3 px-4">
@@ -956,6 +964,18 @@ function copyPassword() {
               />
               <div v-if="createFormErrors.email" class="text-red-600 dark:text-red-400 text-xs mt-1">{{ createFormErrors.email }}</div>
             </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-1">Student ID *</label>
+            <input 
+              v-model="createFormData.student_id" 
+              type="text" 
+              required
+              placeholder="e.g., 2024-00001"
+              class="w-full rounded-lg border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+            <div v-if="createFormErrors.student_id" class="text-red-600 dark:text-red-400 text-xs mt-1">{{ createFormErrors.student_id }}</div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1128,15 +1148,26 @@ function copyPassword() {
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">New Photo (optional)</label>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Student ID *</label>
               <input 
-                @change="handlePhotoEdit"
-                type="file" 
-                accept="image/jpeg,image/png"
+                v-model="editForm.student_id" 
+                type="text" 
+                required
                 class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
               />
-              <div v-if="editForm.errors.photo" class="text-red-600 text-xs mt-1">{{ editForm.errors.photo }}</div>
+              <div v-if="editForm.errors.student_id" class="text-red-600 text-xs mt-1">{{ editForm.errors.student_id }}</div>
             </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">New Photo (optional)</label>
+            <input 
+              @change="handlePhotoEdit"
+              type="file" 
+              accept="image/jpeg,image/png"
+              class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            />
+            <div v-if="editForm.errors.photo" class="text-red-600 text-xs mt-1">{{ editForm.errors.photo }}</div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

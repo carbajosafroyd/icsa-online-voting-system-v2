@@ -216,7 +216,7 @@ function goToPage(page: number) {
                   <div class="text-xs text-muted-foreground">{{ log.student_id }} | {{ log.user_email }}</div>
                 </td>
                 <td class="py-3 px-4">
-                  {{ log.course }} {{ log.year_level }}{{ log.section }}
+                  {{ log.course }} {{ log.year_level.replace(/[^0-9]/g, '') }}{{ log.section }}
                 </td>
                 <td class="py-3 px-4 max-w-xs truncate">
                   {{ log.election_title }}

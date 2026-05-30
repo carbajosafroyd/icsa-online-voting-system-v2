@@ -157,7 +157,7 @@ function saveInfo() {
                             </div>
                             <div class="flex border-b border-gray-100 pb-3">
                                 <dt class="text-sm text-gray-600 w-32">Year Level</dt>
-                                <dd class="text-sm font-medium text-gray-900">{{ voter.year }}</dd>
+                                <dd class="text-sm font-medium text-gray-900">{{ voter.year }}{{ voter.year.length === 1 ? (['st', 'nd', 'rd', 'th'][parseInt(voter.year) - 1] + ' Year') : '' }}</dd>
                             </div>
                             <div class="flex pb-3">
                                 <dt class="text-sm text-gray-600 w-32">Section</dt>
@@ -221,10 +221,10 @@ function saveInfo() {
                         <select v-model="form.year" required
                             class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
                             <option value="">Select year</option>
-                            <option value="1st Year">1st Year</option>
-                            <option value="2nd Year">2nd Year</option>
-                            <option value="3rd Year">3rd Year</option>
-                            <option value="4th Year">4th Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
                         </select>
                         <span v-if="form.errors.year" class="text-xs text-red-600 mt-1">{{ form.errors.year }}</span>
                     </div>
