@@ -3,14 +3,14 @@
 
 <!-- PROJECT SHIELDS -->
 [![Contributors][contributors-shield]](#team)
-[![Forks][forks-shield]](https://github.com/carbajosafroyd/icsa-online-voting-system-v2/network/members)
-[![Stargazers][stars-shield]](https://github.com/carbajosafroyd/icsa-online-voting-system-v2/stargazers)
-[![Issues][issues-shield]](https://github.com/carbajosafroyd/icsa-online-voting-system-v2/issues)
+[![Forks][forks-shield]](https://github.com/carbajosafroyd/icsa-online-voting-system-optimized-db/network/members)
+[![Stargazers][stars-shield]](https://github.com/carbajosafroyd/icsa-online-voting-system-optimized-db/stargazers)
+[![Issues][issues-shield]](https://github.com/carbajosafroyd/icsa-online-voting-system-optimized-db/issues)
 
 <!-- PROJECT LOGO -->
 <br />
 <div align="center">
-  <a href="https://github.com/carbajosafroyd/icsa-online-voting-system-v2">
+  <a href="https://github.com/carbajosafroyd/icsa-online-voting-system-optimized-db">
     <img src="public/images/icsalogo.png" alt="Logo" width="120" height="120">
   </a>
 
@@ -19,14 +19,14 @@
   <p align="center">
     A secure and dynamic online voting platform for the Institute of Computing Student Association (ICSA) at Davao del Norte State College.
     <br />
-    <a href="https://github.com/carbajosafroyd/icsa-online-voting-system-v2"><strong>Explore the repository »</strong></a>
+    <a href="https://github.com/carbajosafroyd/icsa-online-voting-system-optimized-db"><strong>Explore the repository »</strong></a>
     <br />
     <br />
     <a href="#usage">View Login Details</a>
     ·
-    <a href="https://github.com/carbajosafroyd/icsa-online-voting-system-v2/issues">Report Bug</a>
+    <a href="https://github.com/carbajosafroyd/icsa-online-voting-system-optimized-db/issues">Report Bug</a>
     ·
-    <a href="https://github.com/carbajosafroyd/icsa-online-voting-system-v2/issues">Request Feature</a>
+    <a href="https://github.com/carbajosafroyd/icsa-online-voting-system-optimized-db/issues">Request Feature</a>
   </p>
 </div>
 
@@ -58,7 +58,7 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
-[![Product Name Screen Shot][product-screenshot]](https://github.com/carbajosafroyd/icsa-online-voting-system-v2)
+[![Product Name Screen Shot][product-screenshot]](https://github.com/carbajosafroyd/icsa-online-voting-system-optimized-db)
 
 The ICSA Online Voting System is a comprehensive web application designed to facilitate secure, transparent, and efficient elections for the Institute of Computing Student Association. Built with a modern technology stack, it provides a seamless experience for administrators managing the elections, candidates presenting their platforms, and students casting their votes.
 
@@ -110,8 +110,8 @@ Ensure you have the following installed on your local machine:
    Navigate to your `htdocs` directory and clone the project:
    ```sh
    cd C:\xampp\htdocs
-   git clone https://github.com/carbajosafroyd/icsa-online-voting-system-v2.git
-   cd icsa-online-voting-system-v2
+   git clone https://github.com/carbajosafroyd/icsa-online-voting-system-optimized-db.git
+   cd icsa-online-voting-system-optimized-db
    ```
 
 2. **Install PHP and Node dependencies**
@@ -245,10 +245,10 @@ database/
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/carbajosafroyd/icsa-online-voting-system-v2.svg?style=for-the-badge
-[forks-shield]: https://img.shields.io/github/forks/carbajosafroyd/icsa-online-voting-system-v2.svg?style=for-the-badge
-[stars-shield]: https://img.shields.io/github/stars/carbajosafroyd/icsa-online-voting-system-v2.svg?style=for-the-badge
-[issues-shield]: https://img.shields.io/github/issues/carbajosafroyd/icsa-online-voting-system-v2.svg?style=for-the-badge
+[contributors-shield]: https://img.shields.io/github/contributors/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge
+[forks-shield]: https://img.shields.io/github/forks/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge
+[stars-shield]: https://img.shields.io/github/stars/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge
+[issues-shield]: https://img.shields.io/github/issues/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge
 
 [Laravel.com]: https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white
 [Laravel-url]: https://laravel.com
