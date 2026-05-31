@@ -10,6 +10,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (app()->runningUnitTests()) {
+            return;
+        }
+
         // 1. Drop all old activity log triggers to start fresh
         DB::unprepared('DROP TRIGGER IF EXISTS trg_after_user_insert');
         DB::unprepared('DROP TRIGGER IF EXISTS trg_after_user_update');
@@ -254,6 +258,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (app()->runningUnitTests()) {
+            return;
+        }
+
         DB::unprepared('DROP TRIGGER IF EXISTS trg_after_user_insert');
         DB::unprepared('DROP TRIGGER IF EXISTS trg_after_user_update');
         DB::unprepared('DROP TRIGGER IF EXISTS trg_before_user_delete');

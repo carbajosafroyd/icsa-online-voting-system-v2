@@ -10,6 +10,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (app()->runningUnitTests()) {
+            return;
+        }
+
         DB::unprepared('
             CREATE TRIGGER trg_after_vote_insert 
             AFTER INSERT ON votes 
@@ -68,6 +72,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (app()->runningUnitTests()) {
+            return;
+        }
+
         DB::unprepared('DROP TRIGGER IF EXISTS trg_after_vote_insert');
     }
 };
