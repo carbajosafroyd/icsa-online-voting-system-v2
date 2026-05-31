@@ -245,10 +245,10 @@ database/
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge
-[forks-shield]: https://img.shields.io/github/forks/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge
-[stars-shield]: https://img.shields.io/github/stars/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge
-[issues-shield]: https://img.shields.io/github/issues/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge
+[contributors-shield]: https://img.shields.io/github/contributors/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge&v=1
+[forks-shield]: https://img.shields.io/github/forks/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge&v=1
+[stars-shield]: https://img.shields.io/github/stars/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge&v=1
+[issues-shield]: https://img.shields.io/github/issues/carbajosafroyd/icsa-online-voting-system-optimized-db.svg?style=for-the-badge&v=1
 
 [Laravel.com]: https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white
 [Laravel-url]: https://laravel.com
