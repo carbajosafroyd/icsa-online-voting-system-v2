@@ -1,166 +1,265 @@
-# 🗳️ ICSA Online Voting System
+<!-- Improved compatibility of back to top link: See: https://github.com/othneildrew/Best-README-Template/pull/73 -->
+<a id="readme-top"></a>
 
-A secure online voting platform for the Institute of Computing Student Association (ICSA) at Davao del Norte State College.
+<!-- PROJECT SHIELDS -->
+[![Contributors][contributors-shield]](#team)
+[![Forks][forks-shield]](https://github.com/carbajosafroyd/icsa-ovs-lara-vue/network/members)
+[![Stargazers][stars-shield]](https://github.com/carbajosafroyd/icsa-ovs-lara-vue/stargazers)
+[![Issues][issues-shield]](https://github.com/carbajosafroyd/icsa-ovs-lara-vue/issues)
 
-**Built with:** Laravel 12 • Vue.js 3 • Inertia.js • Tailwind CSS • MySQL
+<!-- PROJECT LOGO -->
+<br />
+<div align="center">
+  <a href="https://github.com/carbajosafroyd/icsa-ovs-lara-vue">
+    <img src="public/images/icsalogo.png" alt="Logo" width="120" height="120">
+  </a>
 
----
+  <h3 align="center">ICSA Online Voting System</h3>
 
-## 🚀 Quick Start
+  <p align="center">
+    A secure and dynamic online voting platform for the Institute of Computing Student Association (ICSA) at Davao del Norte State College.
+    <br />
+    <a href="https://github.com/carbajosafroyd/icsa-ovs-lara-vue"><strong>Explore the repository »</strong></a>
+    <br />
+    <br />
+    <a href="#usage">View Login Details</a>
+    ·
+    <a href="https://github.com/carbajosafroyd/icsa-ovs-lara-vue/issues">Report Bug</a>
+    ·
+    <a href="https://github.com/carbajosafroyd/icsa-ovs-lara-vue/issues">Request Feature</a>
+  </p>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#built-with">Built With</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+      </ul>
+    </li>
+    <li><a href="#usage">Usage & Default Credentials</a></li>
+    <li><a href="#troubleshooting">Common Issues & Troubleshooting</a></li>
+    <li><a href="#project-structure">Project Structure</a></li>
+    <li><a href="#team">Team</a></li>
+  </ol>
+</details>
+
+<!-- ABOUT THE PROJECT -->
+## About The Project
+
+[![Product Name Screen Shot][product-screenshot]](https://github.com/carbajosafroyd/icsa-ovs-lara-vue)
+
+The ICSA Online Voting System is a comprehensive web application designed to facilitate secure, transparent, and efficient elections for the Institute of Computing Student Association. Built with a modern technology stack, it provides a seamless experience for administrators managing the elections, candidates presenting their platforms, and students casting their votes.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### ✨ Features
+
+* **Three User Roles:**
+  * **Admin:** Manage elections, positions, candidates, and voters. Full control over the election lifecycle.
+  * **Voter:** Securely register, cast votes, and view live results.
+  * **Candidate:** View personal profile, platform, and monitor election progress.
+* **Security & Integrity:**
+  * Strict "one vote per student per election" policy.
+  * Secure password encryption and robust authentication.
+* **Real-time Analytics:**
+  * Live vote counting and instant result updates.
+  * Dynamic charts and visual data representation using Chart.js.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Built With
+
+This project leverages modern web development frameworks and libraries to ensure high performance and maintainability:
+
+* [![Laravel][Laravel.com]][Laravel-url]
+* [![Vue][Vue.js]][Vue-url]
+* [![Tailwind][Tailwind.com]][Tailwind-url]
+* [![Inertia][Inertia.js]][Inertia-url]
+* [![MySQL][MySQL.com]][MySQL-url]
+* [![TypeScript][TypeScript.com]][TypeScript-url]
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- GETTING STARTED -->
+## Getting Started
+
+To get a local copy of the project up and running, follow these simple steps.
 
 ### Prerequisites
-- XAMPP 8.2+ with PHP & MySQL
-- Node.js 18+
-- Composer 2+
+
+Ensure you have the following installed on your local machine:
+* **XAMPP 8.2+** (with PHP & MySQL)
+* **Node.js 18+**
+* **Composer 2+**
 
 ### Installation
 
 1. **Clone the repository**
-```bash
-cd C:\xampp\htdocs
-git clone https://github.com/carbajosafroyd/icsa-ovs-lara-vue.git
-cd icsa-ovs-lara-vue
-```
+   Navigate to your `htdocs` directory and clone the project:
+   ```sh
+   cd C:\xampp\htdocs
+   git clone https://github.com/carbajosafroyd/icsa-ovs-lara-vue.git
+   cd icsa-ovs-lara-vue
+   ```
 
-2. **Install dependencies**
-```bash
-composer install
-npm install
-```
+2. **Install PHP and Node dependencies**
+   ```sh
+   composer install
+   npm install
+   ```
 
-3. **Setup environment**
-```bash
-copy .env.example .env
-php artisan key:generate
-npm install chart.js
-```
+3. **Set up the environment variables**
+   ```sh
+   copy .env.example .env
+   php artisan key:generate
+   ```
 
-4. **Configure `.env` file**
-```env
-DB_DATABASE=icsa_ovs_db
-DB_USERNAME=root
-DB_PASSWORD=
+4. **Configure Database Credentials**
+   Open the `.env` file and update the database and mail settings:
+   ```env
+   DB_DATABASE=icsa_ovs_db
+   DB_USERNAME=root
+   DB_PASSWORD=
 
-MAIL_HOST=smtp.gmail.com
-MAIL_USERNAME=your-email@gmail.com
-MAIL_PASSWORD=your-app-password
-```
+   MAIL_HOST=smtp.gmail.com
+   MAIL_USERNAME=your-email@gmail.com
+   MAIL_PASSWORD=your-app-password
+   ```
 
-5. **Setup database**
-- Create database `icsa_ovs_db` in phpMyAdmin
-```bash
-php artisan migrate:fresh
-php artisan migrate:fresh --seed
-php artisan storage:link
-```
+5. **Initialize the Database**
+   Create a database named `icsa_ovs_db` in phpMyAdmin, then run the migrations and seeders:
+   ```sh
+   php artisan migrate:fresh --seed
+   php artisan storage:link
+   ```
 
-6. **Build and run**
-```bash
-npm run build
-```
+6. **Build assets and start the servers**
+   First, build the frontend assets:
+   ```sh
+   npm run build
+   ```
+   Then, open **two terminals** to run the local development servers simultaneously:
+   
+   **Terminal 1 (Laravel Backend):**
+   ```sh
+   php artisan serve
+   ```
+   
+   **Terminal 2 (Vite Frontend):**
+   ```sh
+   npm run dev
+   ```
 
-Open **two terminals**:
-```bash
-# Terminal 1
-php artisan serve
+7. **Access the application**
+   Open your browser and navigate to: `http://localhost:8000`
 
-# Terminal 2
-npm run dev
-```
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-Visit: **http://localhost:8000**
+<!-- USAGE EXAMPLES -->
+## Usage
 
----
-
-## 🔑 Default Login
+Once the application is running, you can access the system using the following default credentials.
 
 **Admin Account:**
-- Email: `admin@icsa.com`
-- Password: `password`
+* **Email:** `admin@dnsc.edu.ph`
+* **Password:** `password`
 
-**Voter Account:**
-- Register at `/register` using an approved student ID
+**Preloaded Candidate Account:**
+* **Email:** `demeterio.ethanmar@dnscedu.onmicrosoft.com`
+* **Password:** `password`
 
----
+**Preloaded Voter Account:**
+* **Email:** `carbajosa.froyd@dnscedu.onmicrosoft.com`
+* **Password:** `password`
 
-## ✨ Features
+*(Note: The database seeders provide multiple pre-registered accounts for testing. All preloaded accounts share the default password `password`. Other approved students can register via the `/register` route.)*
 
-### Three User Roles
-- **Admin** - Manage elections, positions, candidates, and voters
-- **Voter** - Register, vote, and view results
-- **Candidate** - View profile, platform, and election progress
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-### Security
-- One vote per student per election
-- Password encryption
+<!-- TROUBLESHOOTING -->
+## 🐛 Common Issues & Troubleshooting
 
-### Real-time
-- Live vote counting
-- Dynamic charts
-- Instant result updates
+If you encounter any issues during setup or execution, refer to the solutions below:
 
----
+* **"Vite manifest not found":** Run `npm run build` to generate the required assets.
+* **"Access denied for database":** Double-check your database credentials in the `.env` file and ensure MySQL is actively running in XAMPP.
+* **"Images not loading":** Ensure you have linked the storage directory by running `php artisan storage:link`.
+* **"Port 8000 is already in use":** Start the Laravel server on a different port using `php artisan serve --port=8080`.
+* **White screen on load:** Check your browser's developer console (F12) for errors, and ensure both `php artisan serve` and `npm run dev` are running concurrently.
 
-## 🐛 Common Issues
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-**"Vite manifest not found"**
-```bash
-npm run build
-```
-
-**"Access denied for database"**
-- Check `.env` DB credentials
-- Ensure MySQL is running in XAMPP
-
-**"Images not loading"**
-```bash
-php artisan storage:link
-```
-
-**Port 8000 in use**
-```bash
-php artisan serve --port=8080
-```
-
-**White screen**
-- Check browser console (F12)
-- Ensure both `php artisan serve` and `npm run dev` are running
-
----
-
+<!-- PROJECT STRUCTURE -->
 ## 📁 Project Structure
 
-```
+A brief overview of the project's architecture:
+
+```text
 app/
-├── Http/Controllers/    # Backend logic
-├── Models/             # Database models
-├── Mail/              # Email templates
+├── Http/Controllers/    # Backend logic and API endpoints
+├── Models/              # Database models and relationships
+├── Mail/                # Email templates and dispatchers
 
 resources/
 ├── js/
-│   ├── pages/         # Vue pages (admin, voter, candidate)
-│   ├── components/    # Reusable Vue components
-│   └── layouts/       # Page layouts
-├── views/            # Landing pages (Blade)
-└── css/              # Styles
+│   ├── pages/           # Vue 3 pages (admin, voter, candidate views)
+│   ├── components/      # Reusable UI components
+│   └── layouts/         # Shared page layouts
+├── views/               # Laravel Blade templates (e.g., app.blade.php)
+└── css/                 # Global styling and Tailwind directives
 
 database/
-├── migrations/       # Database schema
-└── seeders/         # Sample data
+├── migrations/          # Database schema definitions
+└── seeders/             # Sample data population scripts
 ```
 
----
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
+<!-- TEAM -->
 ## 👥 Team
 
-**ICSA OVS Team**
-- Froyd Carbajosa
-- Kimbie Batilong
-- Liezel Tumagan
-- Felaura Vivien Golosino
+**ICSA OVS Team** - *Final Project - Institute of Computing, DNSC*
 
-*Final Project - Institute of Computing, DNSC*
+* **FROYD D. CARBAJOSA**
+* **ETHAN MAR D. DEMETERIO**
+* **JHON KYLE L. COLLADOS**
+* **ED BERNARD A. LUZON**
+* **ALFREDO A. SOCO**
 
----
+  
+ 
 
-**Thank You**
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- MARKDOWN LINKS & IMAGES -->
+<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
+[contributors-shield]: https://img.shields.io/github/contributors/carbajosafroyd/icsa-ovs-lara-vue.svg?style=for-the-badge
+[forks-shield]: https://img.shields.io/github/forks/carbajosafroyd/icsa-ovs-lara-vue.svg?style=for-the-badge
+[stars-shield]: https://img.shields.io/github/stars/carbajosafroyd/icsa-ovs-lara-vue.svg?style=for-the-badge
+[issues-shield]: https://img.shields.io/github/issues/carbajosafroyd/icsa-ovs-lara-vue.svg?style=for-the-badge
+
+[Laravel.com]: https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white
+[Laravel-url]: https://laravel.com
+[Vue.js]: https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D
+[Vue-url]: https://vuejs.org/
+[Tailwind.com]: https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white
+[Tailwind-url]: https://tailwindcss.com
+[Inertia.js]: https://img.shields.io/badge/Inertia.js-9553E9?style=for-the-badge&logo=inertia&logoColor=white
+[Inertia-url]: https://inertiajs.com
+[MySQL.com]: https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white
+[MySQL-url]: https://www.mysql.com/
+[TypeScript.com]: https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white
+[TypeScript-url]: https://www.typescriptlang.org/
+[product-screenshot]: public/images/landingpage.png

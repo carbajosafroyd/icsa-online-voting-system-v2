@@ -3,9 +3,6 @@
 /node_modules
 /public/build
 /public/hot
-/public/storage
-/storage/*.key
-/storage/pail
 /resources/js/actions
 /resources/js/routes
 /resources/js/wayfinder
@@ -26,3 +23,5 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+/.antigravitycli
+/public/storage
