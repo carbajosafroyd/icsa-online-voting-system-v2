@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('positions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('election_id')->references('id')->on('elections')->constrained()->onDelete('cascade');
+            $table->foreignId('election_id')->references('id')->on('elections')->constrained()->onDelete('restrict');
             $table->string('name'); // e.g., President, Vice President
             $table->integer('max_selection')->default(1); // number of candidates a voter can pick
             $table->timestamps();

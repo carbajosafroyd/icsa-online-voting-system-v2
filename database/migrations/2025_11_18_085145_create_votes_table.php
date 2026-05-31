@@ -19,15 +19,15 @@ return new class extends Migration
        $table->foreignId('user_id')
                 ->references('id')
                 ->on('users')
-                ->onDelete('cascade');
+                ->onDelete('restrict');
         // election where the vote belongs
-        $table->foreignId('election_id')->references('id')->on('elections')->constrained()->onDelete('cascade');
+        $table->foreignId('election_id')->references('id')->on('elections')->constrained()->onDelete('restrict');
 
         // candidate being voted
-        $table->foreignId('candidate_id')->references('id')->on('candidates')->constrained()->onDelete('cascade');
+        $table->foreignId('candidate_id')->references('id')->on('candidates')->constrained()->onDelete('restrict');
 
         // position of the candidate
-        $table->foreignId('position_id')->references('id')->on('positions')->constrained()->onDelete('cascade');
+        $table->foreignId('position_id')->references('id')->on('positions')->constrained()->onDelete('restrict');
 
         $table->timestamps();
     });
