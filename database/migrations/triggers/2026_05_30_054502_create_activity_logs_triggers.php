@@ -18,6 +18,8 @@ return new class extends Migration
         DB::unprepared('DROP TRIGGER IF EXISTS trg_after_candidate_update');
         DB::unprepared('DROP TRIGGER IF EXISTS trg_after_voter_profile_insert');
         DB::unprepared('DROP TRIGGER IF EXISTS trg_after_voter_profile_update');
+        DB::unprepared('DROP TRIGGER IF EXISTS trg_before_voter_profile_delete');
+        DB::unprepared('DROP TRIGGER IF EXISTS trg_before_candidate_delete');
 
         // --- USERS TABLE TRIGGERS ---
 
@@ -86,22 +88,50 @@ return new class extends Migration
             END
         ');
 
-        // Log Deletion ONLY if it's an Admin (Voters/Candidates logged by profile triggers)
+        // MASTER Deletion Trigger (Lives on Users table)
+        // This ensures every single deletion is logged exactly ONCE.
         DB::unprepared('
             CREATE TRIGGER trg_before_user_delete 
             BEFORE DELETE ON users 
             FOR EACH ROW
             BEGIN
-                IF (OLD.role = "admin") THEN
-                    INSERT INTO activity_logs (
-                        user_id, performer_id, performer_name, user_name, user_email, 
-                        action, description, created_at
-                    )
-                    VALUES (
-                        OLD.id, @auth_user_id, @auth_user_name, OLD.name, OLD.email, 
-                        "DELETED", CONCAT("Administrator account for ", OLD.name, " was deleted."), NOW()
-                    );
+                DECLARE v_student_id VARCHAR(255) DEFAULT NULL;
+                DECLARE v_course VARCHAR(255) DEFAULT NULL;
+                DECLARE v_year_level VARCHAR(255) DEFAULT NULL;
+                DECLARE v_section VARCHAR(255) DEFAULT NULL;
+                DECLARE v_desc TEXT;
+
+                -- 🔍 INTELLIGENT SEARCH: Capture demographics before they are purged by cascade
+                -- Check voter_profiles first
+                SELECT student_id, course, year_level, section INTO v_student_id, v_course, v_year_level, v_section
+                FROM voter_profiles WHERE user_id = OLD.id LIMIT 1;
+                
+                -- If not found, check candidates table
+                IF (v_student_id IS NULL) THEN
+                    SELECT student_id, course, year_level, section INTO v_student_id, v_course, v_year_level, v_section
+                    FROM candidates WHERE user_id = OLD.id LIMIT 1;
                 END IF;
+
+                -- Construct the description based on role and performer
+                IF (OLD.role = "admin") THEN
+                    SET v_desc = CONCAT("Administrator account for ", OLD.name, " was deleted.");
+                ELSE
+                    IF (@auth_user_id IS NOT NULL AND @auth_user_id <> OLD.id AND @auth_user_role = "admin") THEN
+                        SET v_desc = CONCAT("Admin ", @auth_user_name, " permanently deleted the account for ", OLD.name, " (", OLD.email, ").");
+                    ELSE
+                        SET v_desc = CONCAT("User account for ", OLD.name, " (", OLD.email, ") was permanently deleted.");
+                    END IF;
+                END IF;
+
+                -- Insert into activity logs
+                INSERT INTO activity_logs (
+                    user_id, performer_id, performer_name, user_name, user_email, student_id, 
+                    course, year_level, section, action, description, created_at
+                )
+                VALUES (
+                    OLD.id, @auth_user_id, @auth_user_name, OLD.name, OLD.email, v_student_id, 
+                    v_course, v_year_level, v_section, "DELETED", v_desc, NOW()
+                );
             END
         ');
 
@@ -156,26 +186,6 @@ return new class extends Migration
                     )
                     VALUES (NEW.user_id, @auth_user_id, @auth_user_name, v_name, v_email, NEW.student_id, NEW.course, NEW.year_level, NEW.section, "UPDATED", v_desc, NOW());
                 END IF;
-            END
-        ');
-
-        DB::unprepared('
-            CREATE TRIGGER trg_before_voter_profile_delete 
-            BEFORE DELETE ON voter_profiles 
-            FOR EACH ROW
-            BEGIN
-                DECLARE v_name VARCHAR(255);
-                DECLARE v_email VARCHAR(255);
-                SELECT name, email INTO v_name, v_email FROM users WHERE id = OLD.user_id;
-
-                INSERT INTO activity_logs (
-                    user_id, performer_id, performer_name, user_name, user_email, student_id, 
-                    course, year_level, section, action, description, created_at
-                )
-                VALUES (
-                    OLD.user_id, @auth_user_id, @auth_user_name, v_name, v_email, OLD.student_id, 
-                    OLD.course, OLD.year_level, OLD.section, "DELETED", CONCAT("Voter account for ", v_name, " was deleted."), NOW()
-                );
             END
         ');
 
@@ -237,26 +247,6 @@ return new class extends Migration
                 END IF;
             END
         ');
-
-        DB::unprepared('
-            CREATE TRIGGER trg_before_candidate_delete 
-            BEFORE DELETE ON candidates 
-            FOR EACH ROW
-            BEGIN
-                DECLARE v_name VARCHAR(255);
-                DECLARE v_email VARCHAR(255);
-                SELECT name, email INTO v_name, v_email FROM users WHERE id = OLD.user_id;
-
-                INSERT INTO activity_logs (
-                    user_id, performer_id, performer_name, user_name, user_email, student_id, 
-                    course, year_level, section, action, description, created_at
-                )
-                VALUES (
-                    OLD.user_id, @auth_user_id, @auth_user_name, v_name, v_email, OLD.student_id, 
-                    OLD.course, OLD.year_level, OLD.section, "DELETED", CONCAT("Candidate account for ", v_name, " was deleted."), NOW()
-                );
-            END
-        ');
     }
 
     /**
@@ -264,6 +254,12 @@ return new class extends Migration
      */
     public function down(): void
     {
-        // Dropping triggers is enough
+        DB::unprepared('DROP TRIGGER IF EXISTS trg_after_user_insert');
+        DB::unprepared('DROP TRIGGER IF EXISTS trg_after_user_update');
+        DB::unprepared('DROP TRIGGER IF EXISTS trg_before_user_delete');
+        DB::unprepared('DROP TRIGGER IF EXISTS trg_after_candidate_insert');
+        DB::unprepared('DROP TRIGGER IF EXISTS trg_after_candidate_update');
+        DB::unprepared('DROP TRIGGER IF EXISTS trg_after_voter_profile_insert');
+        DB::unprepared('DROP TRIGGER IF EXISTS trg_after_voter_profile_update');
     }
 };
